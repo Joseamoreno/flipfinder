@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+
+  flipfinder:
+
+    build: .
+
+    container_name: flipfinder
+
+    restart: unless-stopped
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
