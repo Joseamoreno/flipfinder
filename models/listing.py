@@ -7,21 +7,45 @@ class Listing(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
     title = db.Column(db.String(300), nullable=False)
-    price = db.Column(db.Float)
-    shipping = db.Column(db.Float)
-    total_cost = db.Column(db.Float)
-    estimated_sale = db.Column(db.Float)
-    estimated_profit = db.Column(db.Float)
 
-    url = db.Column(db.String(600))
-    image = db.Column(db.String(600))
+    purchase_price = db.Column(db.Float, default=0)
+    repair_cost = db.Column(db.Float, default=0)
+    shipping_cost = db.Column(db.Float, default=0)
+    ebay_fees = db.Column(db.Float, default=0)
+    expected_sale = db.Column(db.Float, default=0)
 
-    status = db.Column(db.String(50), default="Found")
+    status = db.Column(
+        db.String(30),
+        default="Found"
+    )
+
+    notes = db.Column(
+        db.Text,
+        default=""
+    )
+
+    image_url = db.Column(
+        db.String(500),
+        default=""
+    )
+
+    listing_url = db.Column(
+        db.String(500),
+        default=""
+    )
 
     created = db.Column(
         db.DateTime,
         server_default=db.func.now()
     )
 
-    def __repr__(self):
-        return f"<Listing {self.title}>"
+    @property
+    def profit(self):
+        return round(
+            self.expected_sale
+            - self.purchase_price
+            - self.repair_cost
+            - self.shipping_cost
+            - self.ebay_fees,
+            2,
+        )
